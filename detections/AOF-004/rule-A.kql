@@ -1,0 +1,8 @@
+SecurityEvent
+| where EventID == 4662 and Keywords == "0x8010000000000000"   // audit failure
+| where Properties has_any ("1131f6aa-9c07-11d1-f79f-00c04fc2dcd2",   // DS-Replication-Get-Changes
+                            "1131f6ad-9c07-11d1-f79f-00c04fc2dcd2")   // DS-Replication-Get-Changes-All
+| summarize Accounts = dcount(SubjectUserName), AccountList = make_set(SubjectUserName, 10),
+            Attempts = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
+    by Computer, bin(TimeGenerated, 10m)
+| where Accounts >= 2

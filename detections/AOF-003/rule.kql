@@ -1,0 +1,7 @@
+union SigninLogs, AADNonInteractiveUserSignInLogs
+| where ResultType == "50053"
+| summarize LockedResults = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated),
+            UserAgents = make_set(UserAgent, 5), Apps = make_set(AppDisplayName, 5)
+    by IPAddress, UserPrincipalName
+| extend SpanMinutes = datetime_diff('minute', LastSeen, FirstSeen)
+| where LockedResults >= 20 and SpanMinutes >= 30

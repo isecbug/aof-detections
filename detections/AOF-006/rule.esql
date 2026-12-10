@@ -1,0 +1,8 @@
+FROM logs-k8s.audit-*
+| WHERE k8s.audit.verb IN ("get", "list", "watch") AND k8s.audit.objectRef.namespace IS NOT NULL
+| EVAL src = MV_FIRST(k8s.audit.sourceIPs), bucket = DATE_TRUNC(10 seconds, @timestamp),
+       denied = CASE(k8s.audit.responseStatus.code == 403, 1, 0)
+| STATS namespaces = COUNT_DISTINCT(k8s.audit.objectRef.namespace), denied_count = SUM(denied),
+        resources = COUNT_DISTINCT(k8s.audit.objectRef.resource), requests = COUNT(*)
+    BY k8s.audit.user.username, src, bucket
+| WHERE namespaces >= 3 AND denied_count >= 2

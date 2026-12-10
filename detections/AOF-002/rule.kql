@@ -1,0 +1,18 @@
+let FirstPartyPublicClients = dynamic([
+  "04b07795-8ddb-461a-bbee-02f9e1bf7b46",  // Microsoft Azure CLI
+  "1950a258-227b-4e31-a9cf-717495945fc2",  // Microsoft Azure PowerShell (not observed in dataset)
+  "1b730954-1685-4b74-9bfd-dac224a7b894",  // Azure Active Directory PowerShell
+  "d3590ed6-52b3-4102-aeff-aad2292ab01c",  // Microsoft Office
+  "1fec8e78-bce4-4aaf-ab1b-5451cc387264",  // Microsoft Teams
+  "14d82eec-204b-4c2f-b7e8-296a70dab67e"   // Microsoft Graph Command Line Tools
+]);
+let GenericHttp = dynamic(["curl","Python-urllib","Wget","Go-http-client","okhttp","aiohttp","python-httpx"]);
+union SigninLogs, AADNonInteractiveUserSignInLogs
+| where AppId in (FirstPartyPublicClients)
+| extend UAFamily = extract(@"^([A-Za-z][A-Za-z0-9_\.\-]*)", 1, UserAgent)
+| where UAFamily in~ (GenericHttp)
+| summarize Attempts = count(), Users = dcount(UserPrincipalName), Apps = dcount(AppId),
+            UserAgents = make_set(UserAgent, 10), Results = make_set(ResultType, 10),
+            FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
+    by IPAddress, bin(TimeGenerated, 1h)
+| extend Cycling = Apps >= 3 or array_length(UserAgents) >= 2

@@ -1,0 +1,9 @@
+AzureActivity
+| where OperationNameValue =~ "MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION"
+| summarize
+    Starts    = countif(ActivityStatusValue =~ "Start"),
+    Conflicts = countif(ActivityStatusValue =~ "Failure" and tostring(Properties) has "Conflict"),
+    VMs       = dcount(_ResourceId),
+    CallerIPs = make_set(CallerIpAddress, 10)
+    by Caller, bin(TimeGenerated, 15m)
+| where Conflicts >= 3 and todouble(Conflicts) / todouble(max_of(Starts, 1)) >= 0.30

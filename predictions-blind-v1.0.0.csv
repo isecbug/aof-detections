@@ -1,0 +1,33 @@
+det,part,key,window_start,first_event,value
+AOF-001,conflict storm,782c556c-af34-415b-be50-660359cdeb8d,2026-12-06T20:30:00Z,2026-12-06T20:30:09Z,18.0
+AOF-001,conflict storm,782c556c-af34-415b-be50-660359cdeb8d,2026-12-06T20:45:00Z,2026-12-06T20:45:13Z,65.0
+AOF-001,conflict storm,782c556c-af34-415b-be50-660359cdeb8d,2026-12-06T21:00:00Z,2026-12-06T21:00:25Z,91.0
+AOF-001,conflict storm,782c556c-af34-415b-be50-660359cdeb8d,2026-12-06T21:15:00Z,2026-12-06T21:15:09Z,22.0
+AOF-001,conflict storm,782c556c-af34-415b-be50-660359cdeb8d,2026-12-06T21:30:00Z,2026-12-06T21:32:00Z,10.0
+AOF-001,conflict storm,782c556c-af34-415b-be50-660359cdeb8d,2026-12-06T22:30:00Z,2026-12-06T22:30:13Z,8.0
+AOF-001,conflict storm,782c556c-af34-415b-be50-660359cdeb8d,2026-12-06T23:00:00Z,2026-12-06T23:00:27Z,21.0
+AOF-001,conflict storm,782c556c-af34-415b-be50-660359cdeb8d,2026-12-06T23:30:00Z,2026-12-06T23:30:16Z,18.0
+AOF-002,generic HTTP on first-party client,37.27.52.19,2026-12-06T19:00:00Z,2026-12-06T19:25:10Z,46.0
+AOF-002,generic HTTP on first-party client,37.27.52.19,2026-12-06T20:00:00Z,2026-12-06T20:01:05Z,57.0
+AOF-002,generic HTTP on first-party client,37.27.52.19,2026-12-06T21:00:00Z,2026-12-06T21:00:58Z,40.0
+AOF-002,generic HTTP on first-party client,37.27.52.19,2026-12-06T22:00:00Z,2026-12-06T22:34:31Z,7.0
+AOF-002,generic HTTP on first-party client,37.27.52.19,2026-12-06T23:00:00Z,2026-12-06T23:06:46Z,1.0
+AOF-002,generic HTTP on first-party client,135.116.68.125,2026-12-06T23:00:00Z,2026-12-06T23:59:01Z,3.0
+AOF-003,lockout persistence,37.27.52.19 / e.costa@mizanchain.com,2026-12-06T19:26:46Z,2026-12-06T19:48:17Z,99.0
+AOF-004,"A: AD replication refused, >=2 accounts",dc01.corp.mizanchain.com,2026-12-06T19:40:00Z,2026-12-06T19:48:38Z,2.0
+AOF-004,"B: K8s secrets, >=2 identities, >=1 denied",10.10.1.30,2026-12-06T19:15:00Z,2026-12-06T19:15:57Z,3.0
+AOF-004,"B: K8s secrets, >=2 identities, >=1 denied",10.10.3.11,2026-12-06T20:25:00Z,2026-12-06T20:25:53Z,2.0
+AOF-005,A: breadth,dc01,2026-12-06T20:25:00Z,2026-12-06T20:25:02Z,3.0
+AOF-005,A: breadth,ws02,2026-12-06T22:13:00Z,2026-12-06T22:13:36Z,3.0
+AOF-005,A: breadth,ws03,2026-12-06T22:28:00Z,2026-12-06T22:28:50Z,2.0
+AOF-005,B: varied repetition,dc01,2026-12-06T20:00:00Z,2026-12-06T20:25:02Z,5.0
+AOF-005,B: varied repetition,ws02,2026-12-06T22:00:00Z,2026-12-06T22:13:37Z,67.0
+AOF-005,B: varied repetition,ws03,2026-12-06T22:00:00Z,2026-12-06T22:28:50Z,9.0
+AOF-006,namespace sweep with denials,10.10.1.30 / system:serviceaccount:payments:deployer,2026-12-06T19:20:00Z,2026-12-06T19:20:00Z,7.0
+AOF-006,namespace sweep with denials,10.10.1.30 / system:serviceaccount:payments:deployer,2026-12-06T21:27:30Z,2026-12-06T21:27:39Z,3.0
+AOF-006,namespace sweep with denials,10.10.3.11 / system:serviceaccount:kyc:default,2026-12-06T22:53:20Z,2026-12-06T22:53:29Z,3.0
+AOF-006,namespace sweep with denials,10.10.3.11 / system:serviceaccount:payments:mizanpay-api,2026-12-06T22:58:40Z,2026-12-06T22:58:46Z,3.0
+SUP-001,executable from upload folder,10.10.1.10,2026-12-06T20:00:00Z,2026-12-06T20:53:55Z,3.0
+SUP-001,executable from upload folder,10.10.1.25,2026-12-06T21:00:00Z,2026-12-06T21:09:08Z,2.0
+SUP-001,executable from upload folder,10.10.2.11,2026-12-06T21:00:00Z,2026-12-06T21:58:34Z,1.0
+SUP-001,executable from upload folder,10.10.2.12,2026-12-06T22:00:00Z,2026-12-06T22:11:32Z,1.0

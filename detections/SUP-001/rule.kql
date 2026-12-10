@@ -1,0 +1,9 @@
+let ProxySubnets = dynamic(["<app gateway / reverse proxy subnet>"]);   // fill per environment
+W3CIISLog
+| where csMethod == "GET"
+| where csUriStem matches regex @"(?i)/uploads?/.*\.(exe|dll|ps1|bat|cmd|msi|sys|bin|scr|hta|vbs|js)$"
+| extend FromProxy = ipv4_is_in_any_range(cIP, ProxySubnets)
+| summarize Downloads = count(), InternalHosts = dcountif(cIP, not(FromProxy)), Files = make_set(csUriStem, 20),
+            Sources = make_set(cIP, 20), UserAgents = make_set(csUserAgent, 5), FirstSeen = min(TimeGenerated)
+    by Computer, Folder = extract(@"(?i)^(.*/)[^/]+$", 1, csUriStem), bin(TimeGenerated, 1h)
+| extend Severity = iff(InternalHosts >= 2, "High", "Medium")
